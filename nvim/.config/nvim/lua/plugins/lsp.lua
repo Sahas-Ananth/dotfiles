@@ -32,8 +32,8 @@ local lsps = {
                     checkThirdParty = false,
                     library = {
                         vim.env.VIMRUNTIME,
-                        '/usr/local/share/awesome/lib',
-                        (vim.fn.expand '~') .. '/.config/awesome',
+                        '/usr/local/share/somewm/lua/',
+                        (vim.fn.expand '~') .. '/.config/somewm',
                     },
                     -- Or pull in all of 'runtimepath'.
                     -- NOTE: this is a lot slower and will cause issues when working on your own configuration
