@@ -1062,8 +1062,8 @@ client.connect_signal("request::default_keybindings", function()
             group = "client",
         }),
         awful.key({
-            modifiers = { modkey, "Shift" },
-            key = "c",
+            modifiers = { modkey },
+            key = "q",
             on_press = function(c)
                 c:kill()
             end,
