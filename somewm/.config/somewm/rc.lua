@@ -54,6 +54,10 @@ if awesome.x11_fallback_info then
     end)
 end
 
+awful.spawn.with_shell(
+    "dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SSH_AUTH_SOCK"
+)
+
 -- Theme: persisted in ~/.config/somewm/theme, defaults to gruvbox
 local theme_file = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/somewm/theme"
 local theme_name = "gruvbox"
