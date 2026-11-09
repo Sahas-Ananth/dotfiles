@@ -122,8 +122,8 @@ require("lockscreen").init()
 
 -- Defaults
 -- Change these to your preferred terminal and editor, or use xdg-terminal and xdg-editor if available.
-local terminal = "foot"
-local editor = os.getenv("EDITOR") or "nano"
+local terminal = "kitty"
+local editor = os.getenv("EDITOR") or "nvim"
 local editor_cmd = terminal .. " -e " .. editor
 local modkey = "Mod4"
 
