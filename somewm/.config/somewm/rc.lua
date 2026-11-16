@@ -55,7 +55,7 @@ if awesome.x11_fallback_info then
 end
 
 awful.spawn.with_shell(
-    "dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SSH_AUTH_SOCK"
+    "dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SSH_AUTH_SOCK XCURSOR_THEME XCURSOR_SIZE"
 )
 
 -- Theme: persisted in ~/.config/somewm/theme, defaults to gruvbox
