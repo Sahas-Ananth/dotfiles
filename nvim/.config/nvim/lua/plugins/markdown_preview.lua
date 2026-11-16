@@ -4,7 +4,14 @@
 
 --- @type LazySpec
 return {
-    { 'selimacerbas/markdown-preview.nvim', dependencies = { 'selimacerbas/live-server.nvim', ft = { 'markdown' } }, ft = { 'markdown' }, opts = { instance_mode = 'multi' } },
+    {
+        'selimacerbas/mdkite.nvim',
+        -- a kitehost.nvim checkout under another dir name needs its spec to
+        -- say name = "kitehost.nvim", or lazy.nvim clones upstream beside it
+        dependencies = { 'selimacerbas/kitehost.nvim' },
+        ft = { 'markdown' },
+        opts = { instance_mode = 'multi' },
+    },
     {
         'OXY2DEV/markview.nvim',
         lazy = false,
