@@ -122,7 +122,10 @@ do
 end
 
 -- Lockscreen (must be after beautiful.init)
-require("lockscreen").init()
+require("lockscreen").init({
+    clock_format = "%I:%M %p",
+    date_format = "%a, %b %d %Y",
+})
 
 -- Defaults
 -- Change these to your preferred terminal and editor, or use xdg-terminal and xdg-editor if available.
@@ -326,7 +329,7 @@ end)
 local mytextclock = wibox.widget({
     {
         {
-            format = "%a %b %d  %H:%M",
+            format = "%a, %b %d %Y  %I:%M %p",
             widget = wibox.widget.textclock,
         },
         left = dpi(8),
