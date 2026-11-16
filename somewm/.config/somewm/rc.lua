@@ -1302,3 +1302,32 @@ awesome.connect_signal("logind::prepare_sleep", function(going_to_sleep)
         awesome.lock()
     end
 end)
+
+-- Laptop screen only when no external monitor is connected
+local LAPTOP = "eDP-1"
+local EXTERNAL = "DP-1"
+
+local function set_enabled(name, on)
+    local o = output.get_by_name(name)
+    if o and o.valid and o.enabled ~= on then
+        o.enabled = on
+    end
+end
+
+output.connect_signal("added", function(o)
+    if o.name == EXTERNAL then
+        set_enabled(EXTERNAL, true) -- turn the external on first...
+        gears.timer.delayed_call(function()
+            set_enabled(LAPTOP, false)
+        end)
+    end
+end)
+
+output.connect_signal("removed", function(o)
+    if o.name == EXTERNAL then
+        -- Wait until DP-1 and its screen are fully gone
+        gears.timer.delayed_call(function()
+            set_enabled(LAPTOP, true)
+        end)
+    end
+end)
