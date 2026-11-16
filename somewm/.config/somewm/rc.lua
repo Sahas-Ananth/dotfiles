@@ -1284,3 +1284,21 @@ end)
 
 -- Turn on Numlock
 awesome._set_keyboard_setting("numlock", true)
+
+-- Auto lock after 10 mins of inactivity
+awesome.set_idle_timeout("lock", 600, function()
+    awesome.lock()
+end)
+
+-- Turn off display after 12 mins of inactivity and go to sleep
+awesome.set_idle_timeout("dpms", 720, function()
+    awesome.dpms_off()
+    awful.spawn.with_shell("systemctl suspend")
+end)
+
+-- Lock on suspend
+awesome.connect_signal("logind::prepare_sleep", function(going_to_sleep)
+    if going_to_sleep then
+        awesome.lock()
+    end
+end)
