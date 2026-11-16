@@ -1177,6 +1177,9 @@ ruled.client.connect_signal("request::rules", function()
             screen = awful.screen.preferred,
             placement = awful.placement.no_overlap + awful.placement.no_offscreen,
         },
+        callback = function(c)
+            c:to_secondary_section()
+        end,
     })
 
     -- Floating clients
@@ -1187,7 +1190,9 @@ ruled.client.connect_signal("request::rules", function()
             class = { "Blueman-manager", "Gpick" },
             role = { "pop-up" },
         },
-        properties = { floating = true },
+        properties = {
+            floating = true,
+        },
     })
 
     -- Route nested wlroots compositors (e.g. headful integration tests) to the
@@ -1202,7 +1207,7 @@ ruled.client.connect_signal("request::rules", function()
     ruled.client.append_rule({
         id = "titlebars",
         rule_any = { type = { "normal", "dialog" } },
-        properties = { titlebars_enabled = true },
+        properties = { titlebars_enabled = false },
     })
 end)
 
