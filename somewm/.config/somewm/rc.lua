@@ -155,8 +155,8 @@ local modkey = "Mod4"
 
 -- Autostart (idempotent across reloads). somewm provides notifications and
 -- wallpapers natively, so don't run mako/swaybg/dunst.
--- awful.spawn.once("nm-applet")        -- network tray
--- awful.spawn.once("blueman-applet")   -- bluetooth tray
+awful.spawn.once("nm-applet") -- network tray
+awful.spawn.once("blueman-applet") -- bluetooth tray
 -- awful.spawn.once("udiskie --tray")   -- auto-mount removable drives
 
 -- Auto-lock after N seconds of idle.
