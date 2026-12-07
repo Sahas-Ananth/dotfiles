@@ -86,6 +86,9 @@ end
 
 beautiful.init(gears.filesystem.get_themes_dir() .. theme_name .. "/theme.lua")
 
+-- Custom widgets (~/.config/somewm/widgets/); must be required after beautiful.init
+local battery_widget = require("widgets.battery")
+
 -- Setup the menu/launcher with an "s" instead of AwesomeWM's "a".
 -- Same blocky style as beautiful.theme_assets.gen_awesome_name (the "s" letter
 -- is letter 3 in the "awesome" wordmark): a square filled with `fg`, with two
@@ -525,6 +528,7 @@ screen.connect_signal("request::desktop_decoration", function(s)
             {
                 layout = wibox.layout.fixed.horizontal,
                 wibox.widget.systray(),
+                battery_widget(),
                 s.mylayoutbox,
             },
         },
