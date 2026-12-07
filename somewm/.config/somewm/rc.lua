@@ -378,7 +378,24 @@ screen.connect_signal("request::desktop_decoration", function(s)
             c:tags(tags)
         end
     else
-        awful.tag({ "dev", "web", "chat", "files", "media" }, s, awful.layout.layouts[1])
+        -- 10 tags: Mod+1..9 select tags 1-9, Mod+0 selects tag 10 (Music).
+        local default_layout = awful.layout.layouts[1]
+        awful.tag(
+            { "Dev 1", "Web", "Slack", "Zoom", "Dev 5", "Dev 6", "Dev 7", "Dev 8", "Dev 9", "Music" },
+            s,
+            {
+                default_layout, -- Dev 1
+                default_layout, -- Web
+                default_layout, -- Slack
+                awful.layout.suit.floating, -- Zoom
+                default_layout, -- Dev 5
+                default_layout, -- Dev 6
+                default_layout, -- Dev 7
+                default_layout, -- Dev 8
+                default_layout, -- Dev 9
+                default_layout, -- Music
+            }
+        )
     end
 
     s.mypromptbox = awful.widget.prompt()
