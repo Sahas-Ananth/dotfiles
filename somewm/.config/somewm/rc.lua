@@ -88,6 +88,8 @@ beautiful.init(gears.filesystem.get_themes_dir() .. theme_name .. "/theme.lua")
 
 -- Custom widgets (~/.config/somewm/widgets/); must be required after beautiful.init
 local battery_widget = require("widgets.battery")
+local volume_widget = require("widgets.volume")
+volume_widget.setup({ step = 2 }) -- volume keys and scroll change volume by 2%
 
 -- Setup the menu/launcher with an "s" instead of AwesomeWM's "a".
 -- Same blocky style as beautiful.theme_assets.gen_awesome_name (the "s" letter
@@ -528,6 +530,7 @@ screen.connect_signal("request::desktop_decoration", function(s)
             {
                 layout = wibox.layout.fixed.horizontal,
                 wibox.widget.systray(),
+                volume_widget(),
                 battery_widget(),
                 s.mylayoutbox,
             },
@@ -801,13 +804,14 @@ awful.keyboard.append_global_keybindings({
     }),
 })
 
--- audio (requires wpctl from wireplumber)
+-- audio (requires wpctl from wireplumber; widgets/volume.lua caps at 100% and
+-- refreshes the volume widget immediately)
 awful.keyboard.append_global_keybindings({
     awful.key({
         modifiers = {},
         key = "XF86AudioRaiseVolume",
         on_press = function()
-            awful.spawn("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")
+            volume_widget.raise()
         end,
         description = "raise volume",
         group = "audio",
@@ -816,7 +820,7 @@ awful.keyboard.append_global_keybindings({
         modifiers = {},
         key = "XF86AudioLowerVolume",
         on_press = function()
-            awful.spawn("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
+            volume_widget.lower()
         end,
         description = "lower volume",
         group = "audio",
@@ -825,7 +829,7 @@ awful.keyboard.append_global_keybindings({
         modifiers = {},
         key = "XF86AudioMute",
         on_press = function()
-            awful.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+            volume_widget.toggle_mute()
         end,
         description = "mute output",
         group = "audio",
