@@ -309,6 +309,38 @@ function M.setup(env)
         }),
     })
 
+    -- media (requires playerctl; playerctld, autostarted in rc.lua, sends these
+    -- to the most recently active player)
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = {},
+            key = "XF86AudioPlay",
+            on_press = function()
+                awful.spawn({ "playerctl", "play-pause" })
+            end,
+            description = "play / pause",
+            group = "media",
+        }),
+        awful.key({
+            modifiers = {},
+            key = "XF86AudioPrev",
+            on_press = function()
+                awful.spawn({ "playerctl", "previous" })
+            end,
+            description = "previous track",
+            group = "media",
+        }),
+        awful.key({
+            modifiers = {},
+            key = "XF86AudioNext",
+            on_press = function()
+                awful.spawn({ "playerctl", "next" })
+            end,
+            description = "next track",
+            group = "media",
+        }),
+    })
+
     -- brightness (requires brightnessctl)
     awful.keyboard.append_global_keybindings({
         awful.key({

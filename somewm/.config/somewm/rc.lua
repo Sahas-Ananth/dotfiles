@@ -166,6 +166,7 @@ local modkey = "Mod4"
 -- wallpapers natively, so don't run mako/swaybg/dunst.
 awful.spawn.once("nm-applet") -- network tray
 awful.spawn.once("blueman-applet") -- bluetooth tray
+awful.spawn.with_shell("pgrep -x playerctld || playerctld daemon") -- media keys follow the last active player
 local home = os.getenv("HOME")
 awful.spawn.with_shell("pgrep -x wl-clip-persist || " .. home .. "/.cargo/bin/wl-clip-persist --clipboard regular")
 awful.spawn.with_shell("pgrep -x wl-paste || wl-paste --watch " .. home .. "/.local/bin/clipvault store")
