@@ -363,15 +363,22 @@ function M.setup(env)
         }),
     })
 
-    -- screenshot (requires grim)
+    -- screenshot (requires grim, slurp and satty). Drag a region or click an
+    -- output, then annotate / save / copy in satty. Esc in slurp cancels.
+    -- GDK_DEBUG=portals: satty 0.23.0 drops its Save As dialog right after
+    -- opening it, which kills GTK's built-in chooser ("The folder contents
+    -- could not be displayed: Operation was cancelled"). The portal's chooser
+    -- runs in another process and is unaffected.
     awful.keyboard.append_global_keybindings({
         awful.key({
             modifiers = {},
             key = "Print",
             on_press = function()
-                awful.spawn.with_shell("mkdir -p ~/Pictures && grim ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png")
+                awful.spawn.with_shell(
+                    "geom=$(slurp -o -c '#ff0000ff') && grim -g \"$geom\" -t png - | GDK_DEBUG=portals satty --filename -"
+                )
             end,
-            description = "screenshot full output",
+            description = "screenshot region / output and annotate",
             group = "screenshot",
         }),
     })
