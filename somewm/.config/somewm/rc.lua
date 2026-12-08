@@ -393,7 +393,18 @@ screen.connect_signal("request::desktop_decoration", function(s)
         -- 10 tags: Mod+1..9 select tags 1-9, Mod+0 selects tag 10 (Music).
         local default_layout = awful.layout.layouts[1]
         awful.tag(
-            { "Dev 1", "Web", "Slack", "Zoom", "Dev 5", "Dev 6", "Dev 7", "Dev 8", "Dev 9", "Music" },
+            {
+                "Dev 1",
+                "Web",
+                "Slack",
+                "Zoom",
+                "Dev 5",
+                "Dev 6",
+                "Dev 7",
+                "Dev 8",
+                "Dev 9",
+                "Music",
+            },
             s,
             {
                 default_layout, -- Dev 1
