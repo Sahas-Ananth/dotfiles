@@ -1,7 +1,7 @@
 -- widgets/battery.lua - Battery indicator for the wibar.
 --
 -- Shows a Nerd Font battery glyph and the charge percentage, coloured by state:
---   charging -> green, below `critical` -> red, below `low` -> yellow,
+--   charging or full on AC -> green (with a bolt), below `critical` -> red, below `low` -> yellow,
 --   otherwise the normal foreground colour. Hover for status and time left.
 --
 -- Data comes from UPower (pushed instantly over D-Bus) and falls back to
@@ -30,7 +30,7 @@ local defaults = {
     critical = 20, -- below this percentage -> color_critical
 
     color_normal = nil, -- nil -> beautiful.fg_normal at creation time
-    color_charging = "#a6e3a1",
+    color_charging = "#a6e3a1", -- also used when full and plugged in
     color_low = "#f9e2af",
     color_critical = "#f38ba8",
 
@@ -339,8 +339,13 @@ local function new(args)
 
     local tooltip = opts.show_tooltip and awful.tooltip({ objects = { widget } }) or nil
 
+    -- Charging, or plugged in and full: both count as "on power".
+    local function on_power(data)
+        return data.state == "charging" or data.state == "full"
+    end
+
     local function pick_color(data)
-        if data.state == "charging" then
+        if on_power(data) then
             return opts.color_charging
         elseif data.percent < opts.critical then
             return opts.color_critical
@@ -367,7 +372,7 @@ local function new(args)
 
         local color = pick_color(data)
         local glyphs = pick_glyph(data.percent)
-        if data.state == "charging" then
+        if on_power(data) then
             glyphs = glyphs .. " " .. opts.charging_icon
         end
 
