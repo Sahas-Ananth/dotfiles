@@ -536,6 +536,7 @@ screen.connect_signal("request::desktop_decoration", function(s)
             },
             {
                 layout = wibox.layout.fixed.horizontal,
+                spacing = dpi(8), -- gap between the right-hand widgets
                 bt_battery_widget(),
                 vpn_widget(),
                 wibox.widget.systray(),
