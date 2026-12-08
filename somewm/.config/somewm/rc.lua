@@ -90,6 +90,7 @@ beautiful.init(gears.filesystem.get_themes_dir() .. theme_name .. "/theme.lua")
 local battery_widget = require("widgets.battery")
 local volume_widget = require("widgets.volume")
 volume_widget.setup({ step = 2 }) -- volume keys and scroll change volume by 2%
+local power_widget = require("widgets.power")
 
 -- Setup the menu/launcher with an "s" instead of AwesomeWM's "a".
 -- Same blocky style as beautiful.theme_assets.gen_awesome_name (the "s" letter
@@ -532,6 +533,7 @@ screen.connect_signal("request::desktop_decoration", function(s)
                 wibox.widget.systray(),
                 volume_widget(),
                 battery_widget(),
+                power_widget(),
                 s.mylayoutbox,
             },
         },
