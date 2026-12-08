@@ -1,0 +1,148 @@
+{
+    "default_path": "/home/sahas/.local/bin",
+    "bins": {
+        "/home/sahas/.local/bin/ansi2txt": {
+            "path": "/home/sahas/.local/bin/ansi2txt",
+            "remote_name": "ansi2txt",
+            "version": "v0.1.2",
+            "hash": "a059bb2752c1f66cd8c41485bd17d0e89db9ae529e2bfb0bc41288d3b23b6442",
+            "url": "github.com/gabe565/ansi2txt",
+            "provider": "github",
+            "package_path": "ansi2txt",
+            "selected_asset": "ansi2txt_0.1.2_linux_amd64.tar.gz",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/bat": {
+            "path": "/home/sahas/.local/bin/bat",
+            "remote_name": "bat",
+            "version": "v0.26.1",
+            "hash": "753976acf8ce9b8bbb60c0304ab3a6b1cf63cbc7e009133a12dc8f5b47fcb4cc",
+            "url": "github.com/sharkdp/bat",
+            "provider": "github",
+            "package_path": "bat-v0.26.1-x86_64-unknown-linux-gnu/bat",
+            "selected_asset": "bat-v0.26.1-x86_64-unknown-linux-gnu.tar.gz",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/bin": {
+            "path": "/home/sahas/.local/bin/bin",
+            "remote_name": "bin_0.29.4_linux_amd64",
+            "version": "v0.29.4",
+            "hash": "f7a179a813675bde2d8cf0ad3b4ae1d7bb1c6732daf623fb8deeba9f5f4782a7",
+            "url": "github.com/marcosnils/bin",
+            "provider": "github",
+            "package_path": "",
+            "selected_asset": "bin_0.29.4_linux_amd64",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/clipvault": {
+            "path": "/home/sahas/.local/bin/clipvault",
+            "remote_name": "clipvault",
+            "version": "v1.3.0",
+            "hash": "09b7713de47696a769a2146dd251942f92a6e6570f05b1adad10aadfcc463519",
+            "url": "github.com/rolv-apneseth/clipvault",
+            "provider": "github",
+            "package_path": "clipvault",
+            "selected_asset": "clipvault-x86_64-unknown-linux-gnu.tar.gz",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/delta": {
+            "path": "/home/sahas/.local/bin/delta",
+            "remote_name": "delta",
+            "version": "0.20.1",
+            "hash": "1324960d3e72216b523ee3fb28c052d934c0d530ed8cabd22ff0049b5d872c6c",
+            "url": "github.com/dandavison/delta",
+            "provider": "github",
+            "package_path": "delta-0.20.1-x86_64-unknown-linux-gnu/delta",
+            "selected_asset": "delta-0.20.1-x86_64-unknown-linux-gnu.tar.gz",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/fd": {
+            "path": "/home/sahas/.local/bin/fd",
+            "remote_name": "fd",
+            "version": "v10.5.1",
+            "hash": "86d47e141d7198e68381d585a43914c31b815e0115ba7a2168e47517f6808d53",
+            "url": "github.com/sharkdp/fd",
+            "provider": "github",
+            "package_path": "fd-v10.5.1-x86_64-unknown-linux-gnu/fd",
+            "selected_asset": "fd-v10.5.1-x86_64-unknown-linux-gnu.tar.gz",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/fzf": {
+            "path": "/home/sahas/.local/bin/fzf",
+            "remote_name": "fzf",
+            "version": "v0.74.5",
+            "hash": "c8d3ac08594f271a108528beb15338c42be113d392816b10bf5955cd139293e8",
+            "url": "github.com/junegunn/fzf",
+            "provider": "github",
+            "package_path": "fzf",
+            "selected_asset": "fzf-0.74.5-linux_amd64.tar.gz",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/lazygit": {
+            "path": "/home/sahas/.local/bin/lazygit",
+            "remote_name": "lazygit",
+            "version": "v0.66.2",
+            "hash": "3ea229a849a77cae673282433cc9ef821a9164e284bf8ec55b9c2d8d25a5510b",
+            "url": "github.com/jesseduffield/lazygit",
+            "provider": "github",
+            "package_path": "lazygit",
+            "selected_asset": "lazygit_0.66.2_linux_x86_64.tar.gz",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/nvim": {
+            "path": "/home/sahas/.local/bin/nvim.appimage",
+            "remote_name": "nvim-linux-x86_64.appimage",
+            "version": "v0.12.6",
+            "hash": "b644d034746aed32f4e918be9fc6147408ce4ecd360fedd7130da543c35f29fb",
+            "url": "github.com/neovim/neovim",
+            "provider": "github",
+            "package_path": "",
+            "selected_asset": "nvim-linux-x86_64",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/rg": {
+            "path": "/home/sahas/.local/bin/rg",
+            "remote_name": "rg",
+            "version": "15.2.0",
+            "hash": "e62198eb19b136b88c330af83647b5a962cb99b6b1f066758568f12de1974849",
+            "url": "github.com/BurntSushi/ripgrep",
+            "provider": "github",
+            "package_path": "ripgrep-15.2.0-x86_64-unknown-linux-musl/rg",
+            "selected_asset": "ripgrep-15.2.0-x86_64-unknown-linux-musl.tar.gz",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/satty": {
+            "path": "/home/sahas/.local/bin/satty",
+            "remote_name": "satty",
+            "version": "v0.23.0",
+            "hash": "8a07f7639c8c2359127de7564d8ed863c6ade88795a415a819363ed143633ec7",
+            "url": "github.com/Satty-org/Satty",
+            "provider": "github",
+            "package_path": "./satty",
+            "selected_asset": "satty-x86_64-unknown-linux-gnu.tar.gz",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/tree-sitter": {
+            "path": "/home/sahas/.local/bin/tree-sitter",
+            "remote_name": "tree-sitter",
+            "version": "v0.27.2",
+            "hash": "a658dfc7704d6595a3d2f50eba2590f5919ecd54beedf978ba9888ec914fec1f",
+            "url": "github.com/tree-sitter/tree-sitter",
+            "provider": "github",
+            "package_path": "tree-sitter",
+            "selected_asset": "tree-sitter-cli-linux-x64.zip",
+            "pinned": false
+        },
+        "/home/sahas/.local/bin/zoxide": {
+            "path": "/home/sahas/.local/bin/zoxide",
+            "remote_name": "zoxide",
+            "version": "v0.10.0",
+            "hash": "0959b169db9adac07187ab99b0d9806f616fbe7938cf84f9f4e2422d8de16e6c",
+            "url": "github.com/ajeetdsouza/zoxide",
+            "provider": "github",
+            "package_path": "zoxide",
+            "selected_asset": "zoxide-0.10.0-x86_64-unknown-linux-musl.tar.gz",
+            "pinned": false
+        }
+    }
+}
