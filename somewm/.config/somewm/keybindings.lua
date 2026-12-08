@@ -26,14 +26,14 @@ function M.setup(env)
     awful.keyboard.append_global_keybindings({
         awful.key({
             modifiers = { modkey },
-            key = "s",
+            key = "slash",
             on_press = hotkeys_popup.show_help,
             description = "show help",
             group = "somewm",
         }),
         awful.key({
             modifiers = { modkey },
-            key = "w",
+            key = "F2",
             on_press = function()
                 mymainmenu:show()
             end,
@@ -41,21 +41,21 @@ function M.setup(env)
             group = "somewm",
         }),
         awful.key({
-            modifiers = { modkey, "Control" },
-            key = "r",
+            modifiers = { modkey },
+            key = "F5",
             on_press = awesome.restart,
             description = "reload somewm",
             group = "somewm",
         }),
         awful.key({
-            modifiers = { modkey, "Shift" },
-            key = "q",
+            modifiers = { modkey },
+            key = "F4",
             on_press = awesome.quit,
             description = "quit somewm",
             group = "somewm",
         }),
         awful.key({
-            modifiers = { modkey, "Shift" },
+            modifiers = { modkey },
             key = "Escape",
             on_press = function()
                 awesome.lock()
@@ -64,17 +64,8 @@ function M.setup(env)
             group = "somewm",
         }),
         awful.key({
-            modifiers = { modkey, "Shift" },
-            key = "i",
-            on_press = function()
-                require("somewm.inspector").toggle()
-            end,
-            description = "toggle the clay inspector",
-            group = "somewm",
-        }),
-        awful.key({
             modifiers = { modkey },
-            key = "x",
+            key = "F3",
             on_press = function()
                 awful.prompt.run({
                     prompt = "Run Lua code: ",
@@ -109,7 +100,7 @@ function M.setup(env)
     awful.keyboard.append_global_keybindings({
         awful.key({
             modifiers = { modkey },
-            key = "Return",
+            key = "t",
             on_press = function()
                 awful.spawn(terminal)
             end,
@@ -154,7 +145,7 @@ function M.setup(env)
         }),
         awful.key({
             modifiers = { modkey },
-            key = "Escape",
+            key = "BackSpace",
             on_press = awful.tag.history.restore,
             description = "go back",
             group = "tag",
@@ -340,7 +331,7 @@ function M.setup(env)
         }),
     })
 
-    -- screenshot (requires grim, slurp)
+    -- screenshot (requires grim)
     awful.keyboard.append_global_keybindings({
         awful.key({
             modifiers = {},
@@ -349,34 +340,6 @@ function M.setup(env)
                 awful.spawn.with_shell("mkdir -p ~/Pictures && grim ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png")
             end,
             description = "screenshot full output",
-            group = "screenshot",
-        }),
-        awful.key({
-            modifiers = { "Shift" },
-            key = "Print",
-            on_press = function()
-                awful.spawn.with_shell(
-                    "mkdir -p ~/Pictures && slurp | grim -g - ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png"
-                )
-            end,
-            description = "screenshot region",
-            group = "screenshot",
-        }),
-        awful.key({
-            modifiers = { modkey, "Control" },
-            key = "p",
-            on_press = function()
-                local s = awful.screenshot({ interactive = true })
-                s:connect_signal("snipping::start", function(self)
-                    if self._private.frame then
-                        self._private.imagebox.visible = false
-                        self._private.frame.bg = "#00000040"
-                        self._private.frame.surface_scale = 1.0
-                    end
-                end)
-                s:refresh()
-            end,
-            description = "interactive screenshot (region/window)",
             group = "screenshot",
         }),
     })
@@ -402,8 +365,8 @@ function M.setup(env)
             group = "layout",
         }),
         awful.key({
-            modifiers = { modkey, "Shift" },
-            key = "h",
+            modifiers = { modkey },
+            key = "z",
             on_press = function()
                 awful.tag.incnmaster(1, nil, true)
             end,
@@ -412,7 +375,7 @@ function M.setup(env)
         }),
         awful.key({
             modifiers = { modkey, "Shift" },
-            key = "l",
+            key = "z",
             on_press = function()
                 awful.tag.incnmaster(-1, nil, true)
             end,
@@ -420,8 +383,8 @@ function M.setup(env)
             group = "layout",
         }),
         awful.key({
-            modifiers = { modkey, "Control" },
-            key = "h",
+            modifiers = { modkey },
+            key = "c",
             on_press = function()
                 awful.tag.incncol(1, nil, true)
             end,
@@ -429,8 +392,8 @@ function M.setup(env)
             group = "layout",
         }),
         awful.key({
-            modifiers = { modkey, "Control" },
-            key = "l",
+            modifiers = { modkey, "Shift" },
+            key = "c",
             on_press = function()
                 awful.tag.incncol(-1, nil, true)
             end,
@@ -439,7 +402,7 @@ function M.setup(env)
         }),
         awful.key({
             modifiers = { modkey },
-            key = "space",
+            key = "a",
             on_press = function()
                 awful.layout.inc(1)
             end,
@@ -448,7 +411,7 @@ function M.setup(env)
         }),
         awful.key({
             modifiers = { modkey, "Shift" },
-            key = "space",
+            key = "a",
             on_press = function()
                 awful.layout.inc(-1)
             end,
@@ -542,7 +505,7 @@ function M.setup(env)
     client.connect_signal("request::default_keybindings", function()
         awful.keyboard.append_client_keybindings({
             awful.key({
-                modifiers = { modkey },
+                modifiers = { modkey, "Shift" },
                 key = "f",
                 on_press = function(c)
                     c.fullscreen = not c.fullscreen
@@ -561,8 +524,8 @@ function M.setup(env)
                 group = "client",
             }),
             awful.key({
-                modifiers = { modkey, "Control" },
-                key = "space",
+                modifiers = { modkey },
+                key = "f",
                 on_press = function(c)
                     c.floating = not c.floating
                 end,
@@ -570,8 +533,8 @@ function M.setup(env)
                 group = "client",
             }),
             awful.key({
-                modifiers = { modkey, "Control" },
-                key = "Return",
+                modifiers = { modkey, "Shift" },
+                key = "Home",
                 on_press = function(c)
                     c:swap(awful.client.visible(c.screen)[1])
                 end,
@@ -588,8 +551,8 @@ function M.setup(env)
                 group = "client",
             }),
             awful.key({
-                modifiers = { modkey },
-                key = "t",
+                modifiers = { modkey, "Shift" },
+                key = "y",
                 on_press = function(c)
                     c.ontop = not c.ontop
                 end,
@@ -598,7 +561,7 @@ function M.setup(env)
             }),
             awful.key({
                 modifiers = { modkey },
-                key = ",",
+                key = "y",
                 on_press = function(c)
                     c.sticky = not c.sticky
                 end,
